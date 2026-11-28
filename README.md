@@ -47,3 +47,29 @@ Extract the matching library into the stopped server's `addons` directory and en
 Store the bot token in the local `resources/discord.cfg`, never in the repository. Follow [bot setup](docs/BUILDING.md#bot-setup), then load the [example](examples/README.md). The addon SDK fingerprint must match your server.
 
 Offline tests and a token-free Discord connectivity probe exercise the transport. Bot authentication, permissions and live Lua behavior still require testing with your own application.
+
+## Lua Integration and LMP
+
+Release packages include generated `.d.lua` signatures for autocomplete and argument hints.
+Definitions are editor-only; do not execute them as server scripts.
+
+```text
+lmp install Legacy-Multiplayer/Addon-Discord:<version>
+```
+
+LMP installs the native addon in `addons/` and its signatures in `.lmp/definitions/`.
+Use `--platform linux` or `--platform both` when preparing another target.
+
+For source builds, install the signature generator before configuring CMake:
+
+```text
+python -m pip install -r SDK/tools/requirements.txt
+```
+
+On newer Visual Studio toolsets, set `LIBCLANG_FILE` to a compatible LLVM `libclang.dll`
+when the bundled libclang does not support those headers. `SDK_GENERATE_LUA=OFF` is
+for binary-only local builds; releases require generated signatures.
+
+For manual installation, copy the generated `.d.lua` beside the DLL/SO in
+`addons/` to enable Lua Integration hints. It is an editor definition, not a
+server script.
